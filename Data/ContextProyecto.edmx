@@ -1,0 +1,361 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="proyectoModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="articulo">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="cod_barras" Type="varchar" MaxLength="20" />
+          <Property Name="cod_Asociado" Type="int" />
+          <Property Name="cod_Interno" Type="int" />
+          <Property Name="id_Clasificacion" Type="int" />
+          <Property Name="descripcion" Type="varchar" MaxLength="100" />
+          <Property Name="descripcion_corta" Type="varchar" MaxLength="50" />
+          <Property Name="cantidad_um" Type="int" />
+          <Property Name="id_proveedor" Type="int" />
+          <Property Name="precio_compra" Type="money" />
+          <Property Name="utilidad" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="precio_venta" Type="money" />
+          <Property Name="stock" Type="int" />
+          <Property Name="stock_min" Type="int" />
+          <Property Name="stock_max" Type="int" />
+          <Property Name="IVA" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="tipo_articulo" Type="varchar" MaxLength="20" />
+          <Property Name="kit_fecha_ini" Type="datetime" />
+          <Property Name="kit_fecha_fin" Type="datetime" />
+          <Property Name="articulo_disponible" Type="bit" />
+          <Property Name="fecha_registro" Type="datetime" />
+          <Property Name="visible" Type="bit" />
+          <Property Name="puntos" Type="int" />
+          <Property Name="last_update_inventory" Type="datetime" />
+          <Property Name="cve_producto" Type="varchar" MaxLength="15" Nullable="false" />
+        </EntityType>
+        <EntityType Name="clasificacion">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="descripcion" Type="varchar" MaxLength="50" />
+          <Property Name="nivel_clasificacion" Type="int" />
+        </EntityType>
+        <EntityType Name="direccion_proveedor">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="calle" Type="varchar" MaxLength="100" />
+          <Property Name="no_int" Type="varchar" MaxLength="10" />
+          <Property Name="no_ext" Type="varchar" MaxLength="10" />
+          <Property Name="colonia" Type="varchar" MaxLength="100" />
+          <Property Name="localidad" Type="varchar" MaxLength="100" />
+          <Property Name="id_entidad" Type="int" />
+          <Property Name="id_municipio" Type="int" />
+          <Property Name="pais" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="cod_postal" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="proveedor">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="rfc" Type="varchar" MaxLength="18" Nullable="false" />
+          <Property Name="razon_social" Type="varchar" MaxLength="80" Nullable="false" />
+          <Property Name="nombre_contacto" Type="varchar" MaxLength="100" />
+          <Property Name="tel_principal" Type="varchar" MaxLength="20" />
+          <Property Name="tel_movil" Type="varchar" MaxLength="30" />
+          <Property Name="email" Type="varchar" MaxLength="80" />
+          <Property Name="estatus" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="fecha_registro" Type="datetime" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_articulo_clasificacion">
+          <End Role="clasificacion" Type="Self.clasificacion" Multiplicity="0..1" />
+          <End Role="articulo" Type="Self.articulo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="clasificacion">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="articulo">
+              <PropertyRef Name="id_Clasificacion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_articulo_proveedor">
+          <End Role="proveedor" Type="Self.proveedor" Multiplicity="0..1" />
+          <End Role="articulo" Type="Self.articulo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="proveedor">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="articulo">
+              <PropertyRef Name="id_proveedor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_direccion_proveedor_proveedor">
+          <End Role="proveedor" Type="Self.proveedor" Multiplicity="1" />
+          <End Role="direccion_proveedor" Type="Self.direccion_proveedor" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="proveedor">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="direccion_proveedor">
+              <PropertyRef Name="id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="proyectoModelStoreContainer">
+          <EntitySet Name="articulo" EntityType="Self.articulo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="clasificacion" EntityType="Self.clasificacion" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="direccion_proveedor" EntityType="Self.direccion_proveedor" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="proveedor" EntityType="Self.proveedor" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_articulo_clasificacion" Association="Self.FK_articulo_clasificacion">
+            <End Role="clasificacion" EntitySet="clasificacion" />
+            <End Role="articulo" EntitySet="articulo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_articulo_proveedor" Association="Self.FK_articulo_proveedor">
+            <End Role="proveedor" EntitySet="proveedor" />
+            <End Role="articulo" EntitySet="articulo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_direccion_proveedor_proveedor" Association="Self.FK_direccion_proveedor_proveedor">
+            <End Role="proveedor" EntitySet="proveedor" />
+            <End Role="direccion_proveedor" EntitySet="direccion_proveedor" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="proyectoModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="articulo">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="cod_barras" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="cod_Asociado" Type="Int32" />
+          <Property Name="cod_Interno" Type="Int32" />
+          <Property Name="id_Clasificacion" Type="Int32" />
+          <Property Name="descripcion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="descripcion_corta" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="cantidad_um" Type="Int32" />
+          <Property Name="id_proveedor" Type="Int32" />
+          <Property Name="precio_compra" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="utilidad" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="precio_venta" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="stock" Type="Int32" />
+          <Property Name="stock_min" Type="Int32" />
+          <Property Name="stock_max" Type="Int32" />
+          <Property Name="IVA" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="tipo_articulo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="kit_fecha_ini" Type="DateTime" Precision="3" />
+          <Property Name="kit_fecha_fin" Type="DateTime" Precision="3" />
+          <Property Name="articulo_disponible" Type="Boolean" />
+          <Property Name="fecha_registro" Type="DateTime" Precision="3" />
+          <Property Name="visible" Type="Boolean" />
+          <Property Name="puntos" Type="Int32" />
+          <Property Name="last_update_inventory" Type="DateTime" Precision="3" />
+          <Property Name="cve_producto" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="clasificacion" Relationship="Self.FK_articulo_clasificacion" FromRole="articulo" ToRole="clasificacion" />
+          <NavigationProperty Name="proveedor" Relationship="Self.FK_articulo_proveedor" FromRole="articulo" ToRole="proveedor" />
+        </EntityType>
+        <EntityType Name="clasificacion">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="descripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="nivel_clasificacion" Type="Int32" />
+          <NavigationProperty Name="articulo" Relationship="Self.FK_articulo_clasificacion" FromRole="clasificacion" ToRole="articulo" />
+        </EntityType>
+        <EntityType Name="direccion_proveedor">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="calle" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="no_int" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="no_ext" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="colonia" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="localidad" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="id_entidad" Type="Int32" />
+          <Property Name="id_municipio" Type="Int32" />
+          <Property Name="pais" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="cod_postal" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="proveedor" Relationship="Self.FK_direccion_proveedor_proveedor" FromRole="direccion_proveedor" ToRole="proveedor" />
+        </EntityType>
+        <EntityType Name="proveedor">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="rfc" Type="String" MaxLength="18" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="razon_social" Type="String" MaxLength="80" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="nombre_contacto" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="tel_principal" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="tel_movil" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="estatus" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="fecha_registro" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="articulo" Relationship="Self.FK_articulo_proveedor" FromRole="proveedor" ToRole="articulo" />
+          <NavigationProperty Name="direccion_proveedor" Relationship="Self.FK_direccion_proveedor_proveedor" FromRole="proveedor" ToRole="direccion_proveedor" />
+        </EntityType>
+        <Association Name="FK_articulo_clasificacion">
+          <End Role="clasificacion" Type="Self.clasificacion" Multiplicity="0..1" />
+          <End Role="articulo" Type="Self.articulo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="clasificacion">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="articulo">
+              <PropertyRef Name="id_Clasificacion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_articulo_proveedor">
+          <End Role="proveedor" Type="Self.proveedor" Multiplicity="0..1" />
+          <End Role="articulo" Type="Self.articulo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="proveedor">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="articulo">
+              <PropertyRef Name="id_proveedor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_direccion_proveedor_proveedor">
+          <End Role="proveedor" Type="Self.proveedor" Multiplicity="1" />
+          <End Role="direccion_proveedor" Type="Self.direccion_proveedor" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="proveedor">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="direccion_proveedor">
+              <PropertyRef Name="id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="proyectoEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="articulo" EntityType="Self.articulo" />
+          <EntitySet Name="clasificacion" EntityType="Self.clasificacion" />
+          <EntitySet Name="direccion_proveedor" EntityType="Self.direccion_proveedor" />
+          <EntitySet Name="proveedor" EntityType="Self.proveedor" />
+          <AssociationSet Name="FK_articulo_clasificacion" Association="Self.FK_articulo_clasificacion">
+            <End Role="clasificacion" EntitySet="clasificacion" />
+            <End Role="articulo" EntitySet="articulo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_articulo_proveedor" Association="Self.FK_articulo_proveedor">
+            <End Role="proveedor" EntitySet="proveedor" />
+            <End Role="articulo" EntitySet="articulo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_direccion_proveedor_proveedor" Association="Self.FK_direccion_proveedor_proveedor">
+            <End Role="proveedor" EntitySet="proveedor" />
+            <End Role="direccion_proveedor" EntitySet="direccion_proveedor" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="proyectoModelStoreContainer" CdmEntityContainer="proyectoEntities">
+          <EntitySetMapping Name="articulo">
+            <EntityTypeMapping TypeName="proyectoModel.articulo">
+              <MappingFragment StoreEntitySet="articulo">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="cod_barras" ColumnName="cod_barras" />
+                <ScalarProperty Name="cod_Asociado" ColumnName="cod_Asociado" />
+                <ScalarProperty Name="cod_Interno" ColumnName="cod_Interno" />
+                <ScalarProperty Name="id_Clasificacion" ColumnName="id_Clasificacion" />
+                <ScalarProperty Name="descripcion" ColumnName="descripcion" />
+                <ScalarProperty Name="descripcion_corta" ColumnName="descripcion_corta" />
+                <ScalarProperty Name="cantidad_um" ColumnName="cantidad_um" />
+                <ScalarProperty Name="id_proveedor" ColumnName="id_proveedor" />
+                <ScalarProperty Name="precio_compra" ColumnName="precio_compra" />
+                <ScalarProperty Name="utilidad" ColumnName="utilidad" />
+                <ScalarProperty Name="precio_venta" ColumnName="precio_venta" />
+                <ScalarProperty Name="stock" ColumnName="stock" />
+                <ScalarProperty Name="stock_min" ColumnName="stock_min" />
+                <ScalarProperty Name="stock_max" ColumnName="stock_max" />
+                <ScalarProperty Name="IVA" ColumnName="IVA" />
+                <ScalarProperty Name="tipo_articulo" ColumnName="tipo_articulo" />
+                <ScalarProperty Name="kit_fecha_ini" ColumnName="kit_fecha_ini" />
+                <ScalarProperty Name="kit_fecha_fin" ColumnName="kit_fecha_fin" />
+                <ScalarProperty Name="articulo_disponible" ColumnName="articulo_disponible" />
+                <ScalarProperty Name="fecha_registro" ColumnName="fecha_registro" />
+                <ScalarProperty Name="visible" ColumnName="visible" />
+                <ScalarProperty Name="puntos" ColumnName="puntos" />
+                <ScalarProperty Name="last_update_inventory" ColumnName="last_update_inventory" />
+                <ScalarProperty Name="cve_producto" ColumnName="cve_producto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="clasificacion">
+            <EntityTypeMapping TypeName="proyectoModel.clasificacion">
+              <MappingFragment StoreEntitySet="clasificacion">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="descripcion" ColumnName="descripcion" />
+                <ScalarProperty Name="nivel_clasificacion" ColumnName="nivel_clasificacion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="direccion_proveedor">
+            <EntityTypeMapping TypeName="proyectoModel.direccion_proveedor">
+              <MappingFragment StoreEntitySet="direccion_proveedor">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="calle" ColumnName="calle" />
+                <ScalarProperty Name="no_int" ColumnName="no_int" />
+                <ScalarProperty Name="no_ext" ColumnName="no_ext" />
+                <ScalarProperty Name="colonia" ColumnName="colonia" />
+                <ScalarProperty Name="localidad" ColumnName="localidad" />
+                <ScalarProperty Name="id_entidad" ColumnName="id_entidad" />
+                <ScalarProperty Name="id_municipio" ColumnName="id_municipio" />
+                <ScalarProperty Name="pais" ColumnName="pais" />
+                <ScalarProperty Name="cod_postal" ColumnName="cod_postal" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="proveedor">
+            <EntityTypeMapping TypeName="proyectoModel.proveedor">
+              <MappingFragment StoreEntitySet="proveedor">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="rfc" ColumnName="rfc" />
+                <ScalarProperty Name="razon_social" ColumnName="razon_social" />
+                <ScalarProperty Name="nombre_contacto" ColumnName="nombre_contacto" />
+                <ScalarProperty Name="tel_principal" ColumnName="tel_principal" />
+                <ScalarProperty Name="tel_movil" ColumnName="tel_movil" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="estatus" ColumnName="estatus" />
+                <ScalarProperty Name="fecha_registro" ColumnName="fecha_registro" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
